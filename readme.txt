@@ -4,7 +4,7 @@ Tags: comments, comment moderation, spam, ai, deepseek
 Requires at least: 7.1
 Tested up to: 7.1.5
 Requires PHP: 8.0
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,11 @@ AI 调用是同步的。可以在设置里关闭思考模式、降低最大 toke
 评论内容、昵称、邮箱前缀与域名、网址域名、文章标题/原文/摘要、回复上下文、评论者信誉统计和身份历史摘要。不会发送完整邮箱、IP、网址路径或参数。
 
 == Changelog ==
+
+= 1.5.3 =
+* 修复 HTML 锚文本中的 href 在预处理时丢失，导致广告链接信号消失的问题。
+* AI 判定为高置信、离题且含链接的广告时直接拒绝；低置信或与文章相关的链接仍按原规则复核。
+* 完善广告识别提示，新增 HTML、Markdown 链接与信誉阈值回归测试。
 
 = 1.5.2 =
 * 修复在线升级页更新说明原样显示 Markdown 源码，改为展示 GitHub 渲染后的 HTML。

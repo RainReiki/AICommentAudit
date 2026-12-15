@@ -5,6 +5,12 @@
 
 AICommentAudit 把评论审核拆成三层：
 
+## 1.5.3 更新
+
+- 保留原始 HTML/Markdown 链接信号，避免清理锚文本时丢失广告证据。
+- 高置信、离题且含链接的广告直接拒绝；低置信或与主题相关的链接继续人工复核。
+- 完善广告识别提示，并增加链接广告回归测试。
+
 ```text
 本地规则先拦截明显垃圾
 → AI 结合文章、回复上下文、评论者资料和信誉判断
@@ -34,7 +40,7 @@ AICommentAudit 把评论审核拆成三层：
 
 ## 安装
 
-1. 下载 Release 中的 [AICommentAudit-1.5.2.zip](https://github.com/RainReiki/AICommentAudit/releases/download/v1.5.2/AICommentAudit-1.5.2.zip)；
+1. 下载 Release 中的 [AICommentAudit-1.5.3.zip](https://github.com/RainReiki/AICommentAudit/releases/download/v1.5.3/AICommentAudit-1.5.3.zip)；
 2. 后台 → 插件 → 安装插件 → 上传 zip；
 3. 启用插件；
 4. 打开「评论审核 → 设置」，填写服务地址、API Key 和模型；

@@ -132,6 +132,7 @@ final class Engine
             'spam_count' => (int) ($reputation['spam_count'] ?? 0),
             'last_spam_at' => (int) ($reputation['last_spam_at'] ?? 0),
             'link_count' => LocalPrecheck::linkCount($rawText),
+            'has_link_markup' => LocalPrecheck::hasLinkMarkup($rawText),
             'comment_length' => function_exists('mb_strlen') ? mb_strlen($text, 'UTF-8') : strlen($text),
             'ip_recent_count' => $ipRecent,
             'suspect_word' => WordFilter::matchSuspect($comment, $settings),
@@ -198,6 +199,13 @@ final class Engine
                 $errorReason = 'ai_error';
             }
             return self::waiting($errorReason, $trustLevel, $ai, $flags);
+        }
+
+        // 高置信、离题且含链接的广告直接拒绝，避免 AI 返回 review 时进入人工队列。
+        if ($category === 'ad' && $decision !== 'pass' && !$onTopic
+            && LocalPrecheck::hasLinkMarkup((string) ($comment['text'] ?? ''))
+            && $confidence >= $threshold) {
+            return self::reject('ai_linked_offtopic_ad', $trustLevel, $ai, $flags);
         }
 
         if ($category === 'abuse_moderate') {

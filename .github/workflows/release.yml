@@ -36,6 +36,7 @@ jobs:
           AICA_DB_PORT: '3306'
           AICA_DB_USER: root
           AICA_DB_PASSWORD: test-only
+      - run: php tests/ad-link-test.php
       - name: Exercise real WordPress sidebar and upgrade POST requests
         env:
           AICA_WP_PASSWORD: isolated-validation-only
